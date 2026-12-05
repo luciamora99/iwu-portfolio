@@ -76,20 +76,24 @@ section{padding:5rem 2rem}
 .artifacts-bg .section-label{color:var(--sand)}
 .artifacts-bg .section-title{color:#fff}
 .artifacts-bg .divider{background:var(--sand)}
-.artifact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;margin-top:2.5rem}
-.artifact-card{background:#fff;border-radius:10px;overflow:hidden;transition:transform .25s,box-shadow .25s;cursor:pointer;text-decoration:none;display:block}
-.artifact-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.18)}
-.artifact-thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;position:relative}
-.artifact-thumb .art-num{position:absolute;top:.8rem;left:.8rem;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:.25rem .6rem;border-radius:3px;background:rgba(255,255,255,.18);color:#fff}
-.artifact-body{padding:1.2rem 1.3rem}
-.artifact-body h3{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--ink);margin-bottom:.35rem}
-.artifact-body .art-desc{font-size:.82rem;color:var(--muted);margin-bottom:1rem;line-height:1.5}
-.art-meta{display:flex;flex-direction:column;gap:.4rem}
-.art-row{display:flex;gap:.5rem;font-size:.75rem}
-.art-row-label{color:var(--teal);font-weight:600;min-width:62px;flex-shrink:0}
+.artifact-grid{display:flex;flex-direction:column;gap:1.5rem;margin-top:2.5rem}
+.artifact-card{background:#fff;border-radius:12px;overflow:hidden;transition:transform .25s,box-shadow .25s;cursor:pointer;text-decoration:none;display:flex;flex-direction:row}
+.artifact-card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.22)}
+.artifact-thumb{width:200px;min-width:200px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;position:relative;flex-shrink:0}
+.artifact-thumb .art-num{position:absolute;top:.8rem;left:.8rem;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:.25rem .6rem;border-radius:3px;background:rgba(255,255,255,.18);color:#fff}
+.artifact-body{padding:1.4rem 1.6rem;flex:1;display:flex;flex-direction:column;justify-content:center}
+.artifact-body h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--ink);margin-bottom:.3rem}
+.artifact-body .art-desc{font-size:.83rem;color:var(--muted);margin-bottom:1rem;line-height:1.5}
+.art-meta{display:flex;flex-direction:column;gap:.45rem;margin-bottom:.5rem}
+.art-row{display:flex;gap:.6rem;font-size:.77rem;align-items:flex-start}
+.art-row-label{color:#fff;font-weight:600;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .55rem;border-radius:3px;flex-shrink:0;margin-top:.05rem}
+.art-row-label.lbl-obj{background:var(--ink)}
+.art-row-label.lbl-proc{background:var(--ink)}
+.art-row-label.lbl-tools{background:var(--ink)}
+.art-row-label.lbl-value{background:var(--teal)}
 .art-row-val{color:var(--muted)}
-.art-vp{margin-top:.8rem;padding:.7rem .8rem;background:var(--teal-light);border-radius:6px;font-size:.78rem;color:var(--teal);font-style:italic;border-left:3px solid var(--teal)}
-.art-link{display:inline-flex;align-items:center;gap:.35rem;margin-top:1rem;font-size:.78rem;font-weight:600;color:var(--teal);text-decoration:none;letter-spacing:.05em;text-transform:uppercase}
+.art-vp{margin-top:.6rem;padding:.7rem .9rem;background:var(--teal-light);border-radius:6px;font-size:.8rem;color:var(--teal);font-style:italic;border-left:3px solid var(--teal)}
+.art-link{display:inline-flex;align-items:center;gap:.35rem;margin-top:.9rem;font-size:.78rem;font-weight:600;color:var(--teal);text-decoration:none;letter-spacing:.05em;text-transform:uppercase;align-self:flex-start}
 .art-link svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .artifact-card:hover .art-link svg{transform:translateX(3px)}
 
@@ -97,6 +101,11 @@ section{padding:5rem 2rem}
 .artifact-card.placeholder{opacity:.5;cursor:default;pointer-events:none}
 .artifact-card.placeholder:hover{transform:none;box-shadow:none}
 .placeholder-label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.5rem}
+
+@media(max-width:620px){
+  .artifact-card{flex-direction:column}
+  .artifact-thumb{width:100%;min-width:unset;height:120px}
+}
 
 /* ── TOOLS & SKILLS ── */
 .tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-top:2rem}
@@ -243,7 +252,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.35);text-align:center;font-
 
       <!-- ARTIFACT 01 -->
       <a class="artifact-card reveal" href="timeline.html">
-        <div class="artifact-thumb" style="background:linear-gradient(135deg,#1a4a6e,#0f7f72)">
+        <div class="artifact-thumb" style="background:linear-gradient(160deg,#1a4a6e,#0f7f72)">
           <span class="art-num">Artifact 01</span>
           🕰️
         </div>
@@ -251,18 +260,18 @@ footer{background:var(--ink);color:rgba(255,255,255,.35);text-align:center;font-
           <h3>AI Timeline: Milestones in Machine Intelligence</h3>
           <p class="art-desc">An interactive, scrollable timeline tracing the history of AI from the 1950s to the present day.</p>
           <div class="art-meta">
-            <div class="art-row"><span class="art-row-label">Objective</span><span class="art-row-val">Contextualize how ML evolved to give audiences a foundation for understanding modern AI.</span></div>
-            <div class="art-row"><span class="art-row-label">Process</span><span class="art-row-val">Researched key milestones, designed a scroll-reveal timeline layout, and built interactive event cards.</span></div>
-            <div class="art-row"><span class="art-row-label">Tools</span><span class="art-row-val">HTML, CSS, JavaScript, IntersectionObserver API</span></div>
+            <div class="art-row"><span class="art-row-label lbl-obj">Objective</span><span class="art-row-val">Contextualize how ML evolved to give audiences a foundation for understanding modern AI.</span></div>
+            <div class="art-row"><span class="art-row-label lbl-proc">Process</span><span class="art-row-val">Researched key milestones, designed a scroll-reveal timeline layout, and built interactive event cards.</span></div>
+            <div class="art-row"><span class="art-row-label lbl-tools">Tools</span><span class="art-row-val">HTML, CSS, JavaScript, IntersectionObserver API</span></div>
+            <div class="art-row"><span class="art-row-label lbl-value">Value</span><span class="art-row-val">Makes abstract AI history tangible and navigable for students and professionals alike.</span></div>
           </div>
-          <div class="art-vp">"This timeline gives anyone — student or professional — a visual map of how we got here, making abstract AI history tangible and navigable."</div>
           <span class="art-link">View artifact <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
         </div>
       </a>
 
       <!-- ARTIFACT 02 -->
       <a class="artifact-card reveal reveal-delay-1" href="MachineLearningvsDeepLearning.html">
-        <div class="artifact-thumb" style="background:linear-gradient(135deg,#6c3f9e,#0f7f72)">
+        <div class="artifact-thumb" style="background:linear-gradient(160deg,#6c3f9e,#0f7f72)">
           <span class="art-num">Artifact 02</span>
           🧠
         </div>
@@ -270,18 +279,18 @@ footer{background:var(--ink);color:rgba(255,255,255,.35);text-align:center;font-
           <h3>Machine Learning vs. Deep Learning: Two Real-World Stories</h3>
           <p class="art-desc">An interactive explainer contrasting ML and deep learning through two real systems: spam filtering and retinal disease detection.</p>
           <div class="art-meta">
-            <div class="art-row"><span class="art-row-label">Objective</span><span class="art-row-val">Help non-technical audiences understand when each approach is the right tool for the job.</span></div>
-            <div class="art-row"><span class="art-row-label">Process</span><span class="art-row-val">Identified two contrasting real-world systems, built working demos (spam scorer, simulated retina scan), and wrote plain-language explanations.</span></div>
-            <div class="art-row"><span class="art-row-label">Tools</span><span class="art-row-val">HTML, CSS, JavaScript, Canvas API</span></div>
+            <div class="art-row"><span class="art-row-label lbl-obj">Objective</span><span class="art-row-val">Help non-technical audiences understand when each approach is the right tool for the job.</span></div>
+            <div class="art-row"><span class="art-row-label lbl-proc">Process</span><span class="art-row-val">Built working demos (spam scorer, simulated retina scan) with plain-language side-by-side explanations.</span></div>
+            <div class="art-row"><span class="art-row-label lbl-tools">Tools</span><span class="art-row-val">HTML, CSS, JavaScript, Canvas API</span></div>
+            <div class="art-row"><span class="art-row-label lbl-value">Value</span><span class="art-row-val">Makes the ML vs. deep learning distinction concrete rather than theoretical through hands-on interaction.</span></div>
           </div>
-          <div class="art-vp">"By letting users interact with both systems side by side, this artifact makes the ML vs. deep learning distinction concrete rather than theoretical."</div>
           <span class="art-link">View artifact <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
         </div>
       </a>
 
       <!-- ARTIFACT 03 -->
       <a class="artifact-card reveal reveal-delay-2" href="neural-network-explainer.html">
-        <div class="artifact-thumb" style="background:linear-gradient(135deg,#1a1b2e,#4a3a8a)">
+        <div class="artifact-thumb" style="background:linear-gradient(160deg,#1a1b2e,#4a3a8a)">
           <span class="art-num">Artifact 03</span>
           🕸️
         </div>
@@ -289,11 +298,11 @@ footer{background:var(--ink);color:rgba(255,255,255,.35);text-align:center;font-
           <h3>Neural Network Explainer: How Networks Learn</h3>
           <p class="art-desc">A 3D interactive neural network built with Three.js, letting users drag, rotate, and explore how information flows through layers.</p>
           <div class="art-meta">
-            <div class="art-row"><span class="art-row-label">Objective</span><span class="art-row-val">Make the internal architecture of neural networks visible and intuitive for learners at any level.</span></div>
-            <div class="art-row"><span class="art-row-label">Process</span><span class="art-row-val">Designed a draggable 3D graph with animated signal pulses, layer highlighting, and plain-language tooltips to explain each component.</span></div>
-            <div class="art-row"><span class="art-row-label">Tools</span><span class="art-row-val">HTML, CSS, JavaScript, Three.js (WebGL)</span></div>
+            <div class="art-row"><span class="art-row-label lbl-obj">Objective</span><span class="art-row-val">Make the internal architecture of neural networks visible and intuitive for learners at any level.</span></div>
+            <div class="art-row"><span class="art-row-label lbl-proc">Process</span><span class="art-row-val">Designed a draggable 3D graph with animated signal pulses, layer highlighting, and plain-language tooltips.</span></div>
+            <div class="art-row"><span class="art-row-label lbl-tools">Tools</span><span class="art-row-val">HTML, CSS, JavaScript, Three.js (WebGL)</span></div>
+            <div class="art-row"><span class="art-row-label lbl-value">Value</span><span class="art-row-val">Transforms an abstract concept into something students can spatially explore and remember.</span></div>
           </div>
-          <div class="art-vp">"Seeing a network in 3D — and being able to rotate it — transforms an abstract concept into something students can actually hold in their minds."</div>
           <span class="art-link">View artifact <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
         </div>
       </a>
