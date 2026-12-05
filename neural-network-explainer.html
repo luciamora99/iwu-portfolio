@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How a neural network learns</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1a1b2e;--cream:#f5f0fc;--accent:#9b8ec4;--gold:#a99dd4;--teal:#8b7bb5;--light:#faf8fd;--mid:#e4dff0;--text:#1a1a2e;--muted:#7a7090}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--light);color:var(--text);line-height:1.6}
+
+/* ── TOPBAR ── */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.65rem 1.6rem;
+  background:rgba(10,15,30,.88);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(169,157,212,.18);
+  font-family:'DM Sans',sans-serif;
+}
+.topbar a{
+  color:rgba(169,157,212,.85);
+  text-decoration:none;
+  font-size:.78rem;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  font-weight:500;
+  display:flex;align-items:center;gap:.4rem;
+  transition:color .2s;
+}
+.topbar a:hover{color:#c9a0c8}
+.topbar .tag{
+  font-size:.68rem;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:rgba(169,157,212,.45);
+  font-weight:500;
+}
+
+.hero{background:linear-gradient(135deg,#1a1b2e 0%,#16213e 100%);padding:6rem 3rem 4rem;color:var(--cream)}
+.wrap{max-width:1100px;margin:0 auto}
+.eyebrow{font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;color:#a99dd4;font-weight:500;margin-bottom:.75rem;display:block}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.15}
+h1{font-size:clamp(2.2rem,4vw,3.2rem);color:var(--cream);margin-bottom:1rem}
+h2{font-size:clamp(1.8rem,3vw,2.3rem);color:var(--navy);margin-bottom:1rem}
+.lead{font-size:1.02rem;max-width:660px;font-weight:300;line-height:1.8;color:rgba(245,240,232,.7)}
+.stage{position:relative;height:460px;border-radius:4px;background:#1a1b2e;overflow:hidden;cursor:grab;touch-action:none;border:1px solid rgba(155,142,196,.35);margin-top:2.5rem}
+.stage canvas{display:block}
+.lbl{position:absolute;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,240,232,.75);pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap}
+.hint{font-size:.82rem;color:rgba(245,240,232,.5);margin-top:.75rem}
+section.block{padding:4.5rem 3rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.25rem}
+.btn{font:inherit;font-size:.85rem;font-weight:500;letter-spacing:.03em;background:transparent;color:var(--cream);border:1px solid #a99dd4;border-radius:2px;padding:.7rem 1.3rem;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.btn:hover,.btn:focus-visible{background:#a99dd4;color:var(--navy);outline:none;transform:translateY(-2px)}
+.btn.primary{background:#8b7bb5;border-color:#8b7bb5;color:white}
+.btn.primary:hover{background:#7a6aa4;color:white}
+.info{margin-top:1.5rem;padding:1.25rem 1.5rem;background:white;border-left:3px solid #8b7bb5;border-radius:0 4px 4px 0;font-size:1rem;min-height:72px;line-height:1.7;color:var(--text)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-top:2.5rem}
+.card{background:white;border:1px solid var(--mid);border-radius:4px;padding:1.5rem}
+.card .n{font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;color:#8b7bb5;margin-bottom:.6rem;font-weight:500}
+.card h3{font-size:1.1rem;color:var(--navy);margin-bottom:.4rem}
+.card p{color:var(--muted);font-size:.9rem;font-weight:300;line-height:1.7}
+.loop{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.25rem}
+.loop span{flex:1 1 170px;background:var(--navy);color:var(--cream);padding:.9rem 1rem;border-radius:2px;font-size:.88rem;line-height:1.5}
+.loop strong{display:block;font-family:'Playfair Display',serif;font-weight:700;margin-bottom:.2rem;color:#c9a0c8}
+footer{background:#1a1b2e;color:rgba(245,240,232,.4);text-align:center;padding:2rem;font-size:.78rem}
+@media(max-width:768px){.hero,section.block{padding:4rem 1.5rem}.stage{height:330px}}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Portfolio">
+  <a href="index.html">← Back to Portfolio</a>
+  <span class="tag">Artifact 03 · Neural Network Explainer</span>
+</nav>
+
+<header class="hero" style="padding-top:7rem">
+  <div class="wrap">
+    <span class="eyebrow">Interactive explainer</span>
+    <h1>How a neural network learns</h1>
+    <p class="lead">A neural network is a robot that learns by practicing. Here it decides whether an apple is ripe, using two clues: size and redness.</p>
+    <div class="stage" id="stage">
+      <div class="lbl" id="l-size">Size</div>
+      <div class="lbl" id="l-red">Redness</div>
+      <div class="lbl" id="l-help">Helpers</div>
+      <div class="lbl" id="l-ans">Answer</div>
+    </div>
+    <p class="hint">Drag to turn the network. Pick a layer to learn what it does, or send a clue through.</p>
+    <div class="btns">
+      <button class="btn" data-layer="inputs">Clues</button>
+      <button class="btn" data-layer="hidden">Helpers</button>
+      <button class="btn" data-layer="output">Answer</button>
+      <button class="btn primary" id="send">Send a clue through</button>
+      <button class="btn" id="clear">Clear highlight</button>
+    </div>
+    <p class="info" id="info" style="color:var(--text)">Pick a layer to learn what it does, or send a clue through the network and watch it travel.</p>
+  </div>
+</header>
+
+<section class="block">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#8b7bb5">The idea</span>
+    <h2>Three ideas, one loop</h2>
+    <div class="cards">
+      <div class="card"><div class="n">01</div><h3>Clues go in</h3><p>The robot looks at size and redness. Each clue enters on the left as one sphere.</p></div>
+      <div class="card"><div class="n">02</div><h3>Helpers listen</h3><p>Each helper weighs the clues differently and passes its hint to the answer.</p></div>
+      <div class="card"><div class="n">03</div><h3>The answer adds up</h3><p>The hints combine into one percentage. Above 50% means ripe.</p></div>
+    </div>
+    <div class="cards" style="margin-top:1.25rem">
+      <div class="card" style="grid-column:1/-1">
+        <div class="n">How it gets better</div>
+        <h3>Guess, check, adjust</h3>
+        <p>The robot repeats one loop many times, and each round it gets a little closer to the right answer.</p>
+        <div class="loop">
+          <span><strong>Guess</strong>Run the clues through and get an answer.</span>
+          <span><strong>Check</strong>Compare the answer with the truth.</span>
+          <span><strong>Adjust</strong>Nudge each helper's listening strength a little.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Lucía Mora Díaz</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const stage=document.getElementById('stage');
+const info=document.getElementById('info');
+const C={inputs:0xa99dd4,hidden:0x8b7bb5,output:0xc9a0c8,edge:0x8b7bb5,pulse:0xf5f0fc,hl:0x3a3350};
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+stage.insertBefore(renderer.domElement,stage.firstChild);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(45,1,0.1,100);
+camera.position.set(0,0,14);camera.lookAt(0,0,0);
+scene.add(new THREE.AmbientLight(0xffffff,0.7));
+const key=new THREE.DirectionalLight(0xffffff,0.8);key.position.set(5,6,8);scene.add(key);
+const group=new THREE.Group();scene.add(group);
+const nodes={inputs:[],hidden:[],output:[]};
+const pos={inputs:[[-4.2,1.6,-1.6],[-4.2,-1.6,-1.6]],hidden:[[0,2.6,0],[0,0,0],[0,-2.6,0]],output:[[4.2,0,1.6]]};
+for(const layer of Object.keys(pos)){
+  pos[layer].forEach(p=>{
+    const mat=new THREE.MeshStandardMaterial({color:C[layer],roughness:0.45,metalness:0.05,emissive:0x000000});
+    const mesh=new THREE.Mesh(new THREE.SphereGeometry(layer==='output'?0.85:0.6,32,24),mat);
+    mesh.position.set(p[0],p[1],p[2]);group.add(mesh);nodes[layer].push(mesh);
+  });
+}
+function addEdge(a,b){
+  const geo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a),new THREE.Vector3(...b)]);
+  group.add(new THREE.Line(geo,new THREE.LineBasicMaterial({color:C.edge,transparent:true,opacity:0.7})));
+}
+pos.inputs.forEach(a=>pos.hidden.forEach(b=>addEdge(a,b)));
+pos.hidden.forEach(a=>pos.output.forEach(b=>addEdge(a,b)));
+const pulses=[];
+const pulseGeo=new THREE.SphereGeometry(0.16,16,12);
+function sendClue(){
+  const now=performance.now();let t=0;
+  pos.inputs.forEach(a=>{pos.hidden.forEach(b=>pulses.push({from:a,to:b,start:now+t,dur:800}));t+=120;});
+  pos.hidden.forEach((h,i)=>pulses.push({from:h,to:pos.output[0],start:now+1000+i*150,dur:800}));
+}
+function resize(){
+  const w=stage.clientWidth,h=stage.clientHeight;
+  renderer.setSize(w,h,false);
+  renderer.domElement.style.width=w+'px';renderer.domElement.style.height=h+'px';
+  camera.aspect=w/h;camera.updateProjectionMatrix();
+}
+window.addEventListener('resize',resize);resize();
+let rotY=-0.35,rotX=0.15,dragging=false,lastX=0,lastY=0;
+stage.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;stage.style.cursor='grabbing';});
+window.addEventListener('pointerup',()=>{dragging=false;stage.style.cursor='grab';});
+window.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  rotY+=(e.clientX-lastX)*0.006;
+  rotX=Math.max(-0.6,Math.min(0.6,rotX+(e.clientY-lastY)*0.004));
+  lastX=e.clientX;lastY=e.clientY;
+});
+const labels={
+  size:{el:document.getElementById('l-size'),p:[-4.2,2.5,-1.6]},
+  red:{el:document.getElementById('l-red'),p:[-4.2,-2.5,-1.6]},
+  help:{el:document.getElementById('l-help'),p:[0,-3.6,0]},
+  ans:{el:document.getElementById('l-ans'),p:[4.2,-1.3,1.6]}
+};
+const v=new THREE.Vector3();
+function placeLabels(){
+  const w=stage.clientWidth,h=stage.clientHeight;
+  for(const k in labels){
+    v.set(...labels[k].p).applyMatrix4(group.matrixWorld).project(camera);
+    labels[k].el.style.left=((v.x+1)/2*w)+'px';
+    labels[k].el.style.top=((1-v.y)/2*h)+'px';
+  }
+}
+const texts={
+  inputs:'Clues. The robot looks at two things about the apple: how big it is and how red it is. Each clue is one sphere on the left.',
+  hidden:'Helpers. Each helper listens to the clues a little differently. Their hints are passed to the answer on the right.',
+  output:'Answer. The answer adds up all the helpers’ hints and turns them into a percentage. Above 50% means ripe.'
+};
+function highlight(layer){
+  for(const k of Object.keys(nodes)){
+    nodes[k].forEach(m=>{
+      const on=!layer||k===layer;
+      m.material.emissive.setHex(layer&&k===layer?C.hl:0x000000);
+      m.material.opacity=on?1:0.3;
+      m.material.transparent=!on;
+    });
+  }
+  info.textContent=layer?texts[layer]:'Pick a layer to learn what it does, or send a clue through the network and watch it travel.';
+}
+document.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>highlight(b.dataset.layer)));
+document.getElementById('clear').addEventListener('click',()=>highlight(null));
+document.getElementById('send').addEventListener('click',()=>{
+  sendClue();
+  info.textContent='A clue sets off a glowing dot. It travels to each helper, then each helper passes a hint to the answer.';
+});
+function frame(now){
+  group.rotation.y=rotY;group.rotation.x=rotX;
+  pulses.forEach(p=>{
+    if(!p.mesh){p.mesh=new THREE.Mesh(pulseGeo,new THREE.MeshBasicMaterial({color:C.pulse}));group.add(p.mesh);}
+    const k=Math.max(0,Math.min(1,(now-p.start)/p.dur));
+    p.mesh.visible=k>0&&k<1;
+    p.mesh.position.set(p.from[0]+(p.to[0]-p.from[0])*k,p.from[1]+(p.to[1]-p.from[1])*k,p.from[2]+(p.to[2]-p.from[2])*k);
+  });
+  for(let i=pulses.length-1;i>=0;i--){
+    if(now>pulses[i].start+pulses[i].dur){group.remove(pulses[i].mesh);pulses.splice(i,1);}
+  }
+  placeLabels();
+  renderer.render(scene,camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
