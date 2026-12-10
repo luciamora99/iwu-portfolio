@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Agent Is In: AI at Work, December 2026</title>
+<meta name="claude:search" content="A styled newsletter issue on how healthcare, banking and retail companies are using AI agents in business processes, with a launch timeline for November 2026 and sources. Readers scroll through sections, a stat strip and an SVG timeline. Other names: business AI newsletter, commercial AI update, class newsletter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5efe3;--ink:#1d1b19;--muted:#5d5850;--teal:#0f766e;--coral:#d9480f;--gold:#e0a526;--rule:#1d1b19;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65;font-size:17px}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px}
+.ticker{background:var(--ink);color:var(--paper);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:9px 0;overflow:hidden;white-space:nowrap}
+.ticker span{display:inline-block;padding-left:100%;animation:slide 28s linear infinite}
+@keyframes slide{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding:56px 0 30px;border-bottom:3px solid var(--rule)}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);font-weight:600}
+h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(44px,8vw,76px);line-height:.98;margin:14px 0 14px;letter-spacing:-.02em}
+.dek{font-family:Fraunces,Georgia,serif;font-size:21px;font-style:italic;color:var(--muted);margin:0}
+.meta{margin-top:18px;font-size:14px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:34px 0 10px;border:2px solid var(--ink)}
+.stat{padding:18px 14px;border-right:2px solid var(--ink)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:900;line-height:1}
+.stat small{display:block;margin-top:8px;font-size:13px;color:var(--muted);line-height:1.4}
+.stat:nth-child(1) b{color:var(--gold)}.stat:nth-child(2) b{color:var(--coral)}.stat:nth-child(3) b{color:var(--teal)}.stat:nth-child(4) b{color:var(--ink)}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:2px solid var(--ink)}}
+h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:34px;line-height:1.1;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-family:Inter,sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.12em;margin:26px 0 6px;color:var(--teal)}
+.sec-num{font-family:Fraunces,Georgia,serif;font-size:15px;color:var(--coral);font-weight:700;letter-spacing:.04em}
+section{padding:40px 0;border-bottom:1px solid #cfc6b4}
+p{margin:0 0 16px}
+.lede{font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.5;margin:0 0 18px}
+.card{background:#fffdf8;border:2px solid var(--ink);padding:18px 20px;margin:18px 0;box-shadow:6px 6px 0 var(--ink)}
+.card h4{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.08em}
+.card p{margin:0;font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0;font-size:14px}
+.flow div{border:2px solid var(--ink);padding:8px 12px;background:#fffdf8;font-weight:600}
+.flow i{font-style:normal;color:var(--coral);font-weight:700}
+ul.tight{padding-left:20px;margin:0 0 16px}
+ul.tight li{margin-bottom:6px}
+.figure{margin:30px 0;background:#fffdf8;border:2px solid var(--ink);padding:18px 14px 10px}
+.figure svg{width:100%;height:auto;display:block}
+.figure figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.pull{font-family:Fraunces,Georgia,serif;font-size:26px;font-style:italic;line-height:1.35;border-left:6px solid var(--gold);padding:4px 0 4px 18px;margin:28px 0}
+.tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;color:#fff;margin-right:6px}
+.t-health{background:var(--gold);color:var(--ink)}.t-bank{background:var(--teal)}.t-retail{background:var(--coral)}
+footer{padding:36px 0 60px;font-size:14px;color:var(--muted)}
+footer ol{padding-left:20px}
+footer li{margin-bottom:8px;overflow-wrap:anywhere}
+footer a{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="ticker" aria-hidden="true"><span>Nov 5 · Blue Yonder launches AI-native order management &nbsp;◆&nbsp; Nov 6 · BMO launches AI Agent Assist &nbsp;◆&nbsp; Nov 10 · Google Cloud previews Gemini for Healthcare &nbsp;◆&nbsp; Nov 16 · League releases AI Front Door and AI Care Companion &nbsp;◆&nbsp; Nov 17 · Savana launches Savana Acta</span></div>
+
+<div class="wrap">
+<header>
+  <div class="kicker">AI at Work · Issue 6.3 · December 2026</div>
+  <h1>The Agent Is In.</h1>
+  <p class="dek">Three industries, one month, and a quiet shift from AI that answers questions to AI that works the back office.</p>
+  <div class="meta">By Lu Mora · Business Analysis Newsletter · 6 min read</div>
+  <div class="stats">
+    <div class="stat"><b>12 wks</b><small>Fastest stated deployment for League's new healthcare agents</small></div>
+    <div class="stat"><b>20–30%</b><small>BMO's target cut in resolution time for eligible card inquiries</small></div>
+    <div class="stat"><b>139</b><small>Distinct banking actions Savana Acta supports at launch</small></div>
+    <div class="stat"><b>81%</b><small>Consumers in one 2026 TD survey who want a human involved in support</small></div>
+  </div>
+</header>
+
+<section>
+  <p class="lede">Most people still picture AI as a chatbot in a browser tab. This month, the more consequential news was happening behind the scenes: companies were wiring AI into claims queues, contact centers, order systems and store shelves, where it touches real money and real decisions.</p>
+  <p>This issue covers three industries: <strong>healthcare</strong>, <strong>banking</strong>, and <strong>retail and supply chain</strong>. For each one, I look at what launched, how the work it touches is changing, and what to watch next. I focused on products announced between roughly November 5 and December 9, 2026.</p>
+</section>
+
+<section>
+  <div class="sec-num">01</div>
+  <h2>Healthcare: the paperwork gets an agent</h2>
+  <p><span class="tag t-health">Healthcare</span></p>
+  <p>Healthcare is full of multi-step administrative work: verifying coverage, answering member questions, preparing appeals, and moving information between systems. This month several vendors aimed their products at exactly that work.</p>
+  <h3>What launched</h3>
+  <ul class="tight">
+    <li><strong>League</strong> released AI Front Door for health plans and AI Care Companion for providers, both available on its Forge platform. The company says deployment can take as little as 12 weeks.</li>
+    <li><strong>Google Cloud</strong> introduced Gemini for Healthcare on November 10, in US preview. It is designed to connect to electronic health records and billing systems, and to handle multi-step clinical and administrative tasks with a person still in the loop.</li>
+    <li><strong>August AI</strong> announced that its US health companion can book in-network doctor appointments, compare prescription prices, audit medical bills and prepare insurance appeals.</li>
+  </ul>
+  <h3>How it changes the process</h3>
+  <div class="flow"><div>Member calls with a question</div><i>→</i><div>AI checks approved knowledge</div><i>→</i><div>Routine case resolved</div><i>→</i><div>Complex case goes to a person</div></div>
+  <p>The old process sent every call to a staffed queue. The new one sorts first. League's launch material stresses that its agents answer from approved knowledge and hand off to a human when needed. Industry survey data cited in coverage of the launch pointed to the same three requirements: built-in healthcare compliance, automatic escalation to a person, and runtime controls over what an agent says or does. For a business, that changes the decision from <em>"how many people do we need on the phone?"</em> to <em>"which cases deserve a person's time?"</em></p>
+  <p class="pull">The value is not that the AI replaces the care team. It is that the care team stops spending its day on forms.</p>
+  <h3>Future potential</h3>
+  <p>Google's pitch is built around EHR integration, which is where value tends to multiply: an agent that can read a chart, check a bill and draft an appeal in one pass saves more time than any single chatbot. The open question is trust. Healthcare buyers will expect audit trails, escalation rules and clear accountability before they scale any of these tools.</p>
+</section>
+
+<section>
+  <div class="sec-num">02</div>
+  <h2>Banking: the assistant works behind the teller line</h2>
+  <p><span class="tag t-bank">Banking</span></p>
+  <p>Consumer-facing bots get the headlines in banking. The more interesting November moves were internal, where AI helps employees resolve cases faster.</p>
+  <h3>What launched</h3>
+  <ul class="tight">
+    <li><strong>BMO</strong> launched AI Agent Assist on November 6 for employees handling credit card transaction inquiries at its Virtual Connect contact center. It matches transactions, retrieves policy and prepares each case for a human reviewer. The bank targets a 20–30% cut in resolution time for eligible inquiries.</li>
+    <li><strong>Savana Acta</strong>, launched November 17, is an orchestration platform that supports 139 banking actions at launch, including account opening, money movement and card management.</li>
+    <li><strong>Northern Trust</strong> launched an AI-powered client onboarding agent as part of a November expansion of its work with Microsoft, according to a monthly roundup of fintech launches.</li>
+  </ul>
+  <h3>How it changes the process</h3>
+  <p>BMO's design is a good example of AI in a supporting role. The agent does the matching and paperwork, and the employee makes the call. That keeps accountability with a person while removing the search-and-copy time that slows every dispute. The decision shifts from <em>"find the transaction and the policy"</em> to <em>"confirm the recommendation and decide."</em></p>
+  <figure class="figure" style="margin:22px 0;padding:14px 16px">
+    <table style="width:100%;border-collapse:collapse;font-size:14px">
+      <thead><tr style="text-align:left;border-bottom:2px solid var(--ink)"><th style="padding:6px">Task</th><th style="padding:6px">Before</th><th style="padding:6px">With AI assist</th></tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid #cfc6b4"><td style="padding:6px">Match a disputed transaction</td><td style="padding:6px">Manual lookup across systems</td><td style="padding:6px">Automated matching, human check</td></tr>
+        <tr style="border-bottom:1px solid #cfc6b4"><td style="padding:6px">Find the applicable policy</td><td style="padding:6px">Search internal documents</td><td style="padding:6px">Policy retrieved into the case</td></tr>
+        <tr><td style="padding:6px">Final decision</td><td style="padding:6px">Employee, from scratch</td><td style="padding:6px">Employee, with prepared case</td></tr>
+      </tbody>
+    </table>
+    <figcaption>Simplified comparison based on BMO's published description of AI Agent Assist.</figcaption>
+  </figure>
+  <h3>Future potential, and a caution</h3>
+  <p>BMO says it is designing these components for reuse in other processes, which suggests the contact center is a proving ground. Savana's 139 actions point the same way: the goal is an agent that can carry out a task, not just explain it. Customers, however, are not yet ready to hand over everything. In a 2026 TD survey of more than 2,500 consumers, 81% wanted some level of human involvement when contacting their bank for support, even as the share using AI to manage personal finances rose from 10% to 55% in a year.</p>
+</section>
+
+<section>
+  <div class="sec-num">03</div>
+  <h2>Retail and supply chain: the order becomes the control center</h2>
+  <p><span class="tag t-retail">Retail and supply chain</span></p>
+  <p>Retail problems are often handoff problems. Inventory, fulfillment, customer service and returns sit in separate systems, and an order can fail at any of those seams. The newest products try to connect them.</p>
+  <h3>What launched</h3>
+  <ul class="tight">
+    <li><strong>Blue Yonder</strong> launched an AI-native Order Management Solution on November 5. It is designed to unify inventory, fulfillment, customer service and returns around real-time order decisions, and is positioned as a coordination layer between planning and execution.</li>
+    <li><strong>Upshop</strong>, in its Fall 2026 release, described an AI platform for store operations. Its Demand IQ suite bridges store-level demand signals into upstream planning, with forecasts up to 12 months ahead.</li>
+  </ul>
+  <h3>How it changes the process</h3>
+  <p>In the old model, a planner forecasts, a store manager orders, a warehouse ships and a customer service agent handles the return, each working from a different screen. Blue Yonder's pitch is that these steps should act as one system. For a retailer, that moves decisions closer to the moment of the sale instead of after the problem appears.</p>
+  <p>Context matters here. Blue Yonder's agentic retail release in late August cited large costs from stockouts and returns, with global stockout losses estimated at $1.2 trillion a year and US returns near $850 billion. Those are industry estimates reported by trade press, so treat them as directional rather than precise.</p>
+  <h3>Future potential</h3>
+  <p>The next step is agents that act on their own within limits: reallocating inventory, flagging a return before it becomes a refund, or nudging a store team to reorder. The risk is over-automation. A bad forecast handled quickly by an agent can cause a bigger mess than a slow one handled by a planner, which is why human sign-off on high-value moves will likely stay.</p>
+</section>
+
+<section>
+  <div class="sec-num">04</div>
+  <h2>The month in launches</h2>
+  <p>Timing matters. Three of the four most consequential launches landed within a single eleven-day stretch, which suggests vendors were racing to show results at the same industry events and budget cycles.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 760 290" role="img" aria-labelledby="tl-title tl-desc">
+      <title id="tl-title">Timeline of commercial AI launches, November 5 to 17, 2026</title>
+      <desc id="tl-desc">A horizontal timeline with five dated launches across retail, banking and healthcare.</desc>
+      <line x1="40" y1="150" x2="730" y2="150" stroke="#1d1b19" stroke-width="3"/>
+      <g font-family="Inter, sans-serif" font-size="12" fill="#5d5850">
+        <text x="40" y="172">Nov 4</text>
+        <text x="360" y="172" text-anchor="middle">Nov 11</text>
+        <text x="730" y="172" text-anchor="end">Nov 18</text>
+      </g>
+      <!-- stems -->
+      <g stroke="#1d1b19" stroke-width="1.5">
+        <line x1="106" y1="150" x2="106" y2="66"/>
+        <line x1="151" y1="150" x2="151" y2="200"/>
+        <line x1="334" y1="150" x2="334" y2="106"/>
+        <line x1="609" y1="150" x2="609" y2="66"/>
+        <line x1="609" y1="150" x2="609" y2="204"/>
+        <line x1="654" y1="150" x2="654" y2="240"/>
+      </g>
+      <!-- dots -->
+      <circle cx="106" cy="150" r="7" fill="#d9480f"/>
+      <circle cx="151" cy="150" r="7" fill="#0f766e"/>
+      <circle cx="334" cy="150" r="7" fill="#e0a526" stroke="#1d1b19" stroke-width="1.5"/>
+      <circle cx="609" cy="150" r="7" fill="#e0a526" stroke="#1d1b19" stroke-width="1.5"/>
+      <circle cx="654" cy="150" r="7" fill="#0f766e"/>
+      <!-- labels -->
+      <g font-family="Inter, sans-serif" font-size="13" fill="#1d1b19">
+        <text x="106" y="56"><tspan font-weight="700">Nov 5 · Blue Yonder</tspan></text>
+        <text x="151" y="222"><tspan font-weight="700">Nov 6 · BMO</tspan> AI Agent Assist</text>
+        <text x="334" y="96"><tspan font-weight="700">Nov 10 · Google</tspan> Gemini for Healthcare</text>
+        <text x="609" y="56" text-anchor="end"><tspan font-weight="700">Nov 16 · League</tspan> AI Front Door</text>
+        <text x="609" y="222" text-anchor="end"><tspan font-weight="700">Nov 16 · August AI</tspan></text>
+        <text x="654" y="258" text-anchor="end"><tspan font-weight="700">Nov 17 · Savana</tspan> Acta</text>
+      </g>
+    </svg>
+    <figcaption>Red = retail and supply chain · Teal = banking · Gold = healthcare. Dates are announcement or launch dates from the sources listed below.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="sec-num">05</div>
+  <h2>What is actually changing</h2>
+  <p>Across the three industries, the same pattern shows up. AI is moving from advising on a decision to preparing the decision and, in some cases, carrying out the next step.</p>
+  <div class="card"><h4>Process</h4><p>Work that used to be sequential, with one team handing a file to the next, is becoming parallel. Agents gather the pieces before a person touches the case.</p></div>
+  <div class="card"><h4>Decision-making</h4><p>People move from searching for information to judging it. The best tools make the reasoning visible, so the person can check it quickly.</p></div>
+  <div class="card"><h4>Trust</h4><p>Every launch above includes a human checkpoint: an escalation path, a reviewer, or a confirmation step. That design choice is a business requirement, not a courtesy.</p></div>
+  <p>One caveat: many of the figures here are company targets or vendor claims. The 12-week deployment, the 20–30% target and the 139 actions describe what vendors say they can do. Real results will depend on data quality, integration work and how customers respond.</p>
+</section>
+
+<section>
+  <div class="sec-num">06</div>
+  <h2>Conclusion</h2>
+  <p class="lede">AI's business impact this month was less about dazzling new models and more about plumbing. Healthcare is sorting administrative work, banks are speeding up case resolution, and retailers are trying to connect the systems that decide whether a customer gets what they ordered.</p>
+  <p>The companies pulling ahead are the ones keeping a person in the loop while the agent does the legwork. Watch that balance over the next few months. It will tell us more about where AI is going than any single product launch.</p>
+</section>
+
+<footer>
+  <h3 style="margin-top:0">Sources</h3>
+  <ol>
+    <li>Chief Healthcare Executive, "League launches new AI tools for health plans and providers" (Nov. 16, 2026): https://www.chiefhealthcareexecutive.com/view/league-launches-ai-tools-for-health-plans-and-providers-citing-built-in-safeguards</li>
+    <li>Unite.AI, "League Launches Healthcare AI Agents With Safety Controls" (Nov. 16, 2026): https://www.unite.ai/?p=519896</li>
+    <li>Crypto Briefing, "Google Cloud launches Gemini for healthcare" (Nov. 10, 2026): https://cryptobriefing.com/google-cloud-launches-gemini-for-healthcare/</li>
+    <li>Digital Health News, "Google Cloud Introduces Gemini for Healthcare AI Platform": https://www.digitalhealthnews.com/google-cloud-launches-gemini-for-healthcare-to-connect-clinical-and-administrative-workflows</li>
+    <li>Unite.AI, "August AI health companion books appointments and audits medical bills" (Nov. 16, 2026): https://unite.ai/august-ai-health-companion-books-appointments-and-audits-medical-bills</li>
+    <li>FF News, "BMO Launches AI Agent Assist" (Nov. 6, 2026): https://ffnews.com/news/bmo-using-agentic-ai-to-help-credit-card-clients-get-faster-answers-and-resoluti-95ecb64a</li>
+    <li>Unite.AI, BMO AI Agent Assist coverage (Nov. 6, 2026): https://www.unite.ai/?p=506969</li>
+    <li>Savana, "From Answering to Doing: Banking AI Enters the Autonomous Agent Era" (Nov. 17, 2026): https://briefglance.com/articles/from-answering-to-doing-banking-ai-enters-the-autonomous-agent-era</li>
+    <li>FinTech Futures, "November 2026: Top five AI stories of the month": https://www.fintechfutures.com/ai-in-fintech/november-2026-top-five-ai-stories-of-the-month</li>
+    <li>The Financial Brand, "When AI Becomes the Accountholder" (Nov. 24, 2026), citing a 2026 TD Bank survey: https://thefinancialbrand.com/news/artificial-intelligence-banking/when-ai-becomes-the-accountholder-what-financial-institutions-are-getting-wrong-200883</li>
+    <li>Retail Touchpoints, "Blue Yonder Launches AI-Native Order Management" (Dec. 2, 2026): https://www.retailtouchpoints.com/?p=622278</li>
+    <li>Logistics Viewpoints, "Blue Yonder Launches AI-Native Order Management" (Nov. 5, 2026): https://logisticsviewpoints.com/2026/11/05/blue-yonder-launches-ai-native-order-management-for-retailers-and-distributors/</li>
+    <li>Business Wire, "Blue Yonder's New Agentic AI Tackles Retail's Costliest Problems" (Aug. 26, 2026): https://secure.businesswire.com/news/home/20260826662159/en/Blue-Yonders-New-Agentic-AI-Tackles-Retails-Costliest-Problems-Stockouts-and-Returns</li>
+    <li>Food Logistics, "Upshop's AI platform transforms store operations" (Fall 2026 release): https://www.foodlogistics.com/software-technology/ai-ar/news/22978303/upshop-upshops-ai-platform-transforms-store-operations</li>
+  </ol>
+</footer>
+</div>
+</body>
+</html>
